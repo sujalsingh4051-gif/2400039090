@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Search Filter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        input {
+            width: 300px;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 6px;
+            border-bottom: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student List</h2>
+
+    <!-- Search Box -->
+    <input type="text" id="searchInput" placeholder="Search by name or roll number">
+
+    <!-- Student List -->
+    <ul id="studentList">
+        <li>101 - Rahul</li>
+        <li>102 - Ankit</li>
+        <li>103 - Priya</li>
+        <li>104 - Neha</li>
+        <li>105 - Amit</li>
+        <li>106 - Suresh</li>
+    </ul>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const students = document.querySelectorAll("#studentList li");
+
+        searchInput.addEventListener("keyup", function () {
+            const searchText = searchInput.value.toLowerCase();
+
+            students.forEach(student => {
+                const text = student.textContent.toLowerCase();
+
+                if (text.includes(searchText)) {
+                    student.style.display = "block";
+                } else {
+                    student.style.display = "none";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
